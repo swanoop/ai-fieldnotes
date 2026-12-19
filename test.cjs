@@ -27,5 +27,12 @@ const calls=[];el('graphWrap').clientWidth=1200;el('graphWrap').style={};el('gra
 run('renderCoverage()');assert.ok(calls.length>20);assert.ok(el('graphNodes').innerHTML.includes('Control families'));assert.ok(el('graphCount').textContent.includes('70 associations'));
 run('graphSelection={kind:"risk",name:"Safety / OT"};renderCoverage()');assert.ok(el('graphCount').textContent.includes('7 scenarios'));assert.ok(el('graphDetail').innerHTML.includes('Operational data exfiltration'));
 el('graphScope').value='attack';run('graphSelection=null;renderCoverage()');assert.ok(el('graphNodes').innerHTML.includes('Attack scenarios'));
+assert.ok(el('mappingTable').innerHTML.includes('Control family'));
+assert.ok(el('mappingTable').innerHTML.includes('data-detail='));
+run('setGraphMode("table")');assert.equal(run('graphMode'),'table');
+run('setGraphMode("flow")');assert.equal(run('graphMode'),'flow');
+assert.ok(run('graphScale([graphGroups(coverageTriples(),"risk"),graphGroups(coverageTriples(),"family")],550)>0'));
+assert.ok(run('graphLayout(graphGroups(coverageTriples(),"risk"),39,550,3).every(n=>n.band===n.count*3)'));
+console.log('PASS: exact mapping table, display modes, consistent graphical encoding');
 console.log('PASS: graph data, grouping, canvas ribbons, node selection, OT and attack scopes');
 console.log('PASS: catalogue count, unique IDs, filtering, search, deduplicated additions, scoring, persistence, CSV parsing/import, formula escaping, register and matrix rendering');
