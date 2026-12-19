@@ -16,4 +16,16 @@ assert.equal(run("parseCSV("+JSON.stringify('a,b\r\n"two, values","quoted""value
 assert.ok(run('csv([{title:"=1+1"}],["title"])').includes("'=1+1"));
 assert.equal(JSON.parse(store['ai-fieldnotes-v1']).register.length,1);
 assert.ok(el('regTable').innerHTML.includes('Prompt injection'));assert.ok(el('matrix').innerHTML.includes('Impact 5, likelihood 4, 1 risks'));
+assert.equal(run('coverageTriples().length'),70);
+assert.equal(run('new Set(coverageTriples().map(t=>t.rid)).size'),35);
+assert.equal(run('new Set(coverageTriples().map(t=>t.family)).size'),13);
+assert.equal(run('new Set(coverageTriples().map(t=>t.ref)).size'),4);
+assert.ok(run('coverageTriples("OT / rail").every(t=>starter.find(r=>r.id===t.rid).sector.includes("OT / rail"))'));
+assert.ok(run('coverageTriples("attack").every(t=>starter.find(r=>r.id===t.rid).intent==="Intentional")'));
+assert.ok(run('coverageTriples().filter(t=>graphMatches(t,{kind:"family",name:"Data protection"})).length>0'));
+const calls=[];el('graphWrap').clientWidth=1200;el('graphWrap').style={};el('graphCanvas').getContext=()=>({scale(){},clearRect(){},beginPath(){},moveTo(){},bezierCurveTo(){},lineTo(){},closePath(){},fill(){calls.push('ribbon')}});
+run('renderCoverage()');assert.ok(calls.length>20);assert.ok(el('graphNodes').innerHTML.includes('Control families'));assert.ok(el('graphCount').textContent.includes('70 associations'));
+run('graphSelection={kind:"risk",name:"Safety / OT"};renderCoverage()');assert.ok(el('graphCount').textContent.includes('7 scenarios'));assert.ok(el('graphDetail').innerHTML.includes('Operational data exfiltration'));
+el('graphScope').value='attack';run('graphSelection=null;renderCoverage()');assert.ok(el('graphNodes').innerHTML.includes('Attack scenarios'));
+console.log('PASS: graph data, grouping, canvas ribbons, node selection, OT and attack scopes');
 console.log('PASS: catalogue count, unique IDs, filtering, search, deduplicated additions, scoring, persistence, CSV parsing/import, formula escaping, register and matrix rendering');
