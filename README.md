@@ -32,14 +32,12 @@ The illustrative assessment score is likelihood × impact (1–5 for each). Scor
 
 Assessment data is kept in browser storage. Export backups; do not use shared devices for confidential work.
 
-## Sources and design
+## Sources
 
 - [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [MITRE ATLAS](https://atlas.mitre.org/)
 - [UK NCSC guidelines for secure AI system development](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development)
-
-The interface is informed by research on information visualisation, visual hierarchy and user-centred design. The reasoning behind its layout and interactions is recorded in [DESIGN.md](DESIGN.md).
 
 Feedback, corrections and ideas for further scenarios are welcome through the repository's issues. This remains a personal learning project and a work in progress.
 
